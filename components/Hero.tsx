@@ -137,7 +137,7 @@ const Hero: React.FC = () => {
   const downloadLink = "https://drive.google.com/file/d/1SXkehGSbpC6kXnl1j5VMR-kAPg_BYgFY/view?usp=sharing";
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center section-padding relative overflow-hidden">
+    <section id="home" className="min-h-screen flex items-center justify-center py-16 px-4 lg:py-24 lg:px-8 relative overflow-hidden">
       {/* Enhanced Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Grid Pattern Background */}
@@ -180,16 +180,15 @@ const Hero: React.FC = () => {
         />
       </div>
 
-      <div className="container-responsive relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Enhanced Text Content */}
-          <div className="space-y-8">
-            {/* Greeting with line */}
-            <div className="space-y-6">
+      <div className="container mx-auto relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Text Content */}
+          <div className="space-y-6 lg:space-y-8 text-center lg:text-left">
+            <div className="space-y-4 lg:space-y-6">
               <h3 
                 ref={greetingRef}
                 style={greetingStyle}
-                className={`text-lg md:text-xl text-slate-300 font-medium flex items-center gap-3 ${greetingClasses}`}
+                className={`text-lg md:text-xl text-slate-300 font-medium flex items-center justify-center lg:justify-start gap-3 ${greetingClasses}`}
               >
                 <div className="w-12 h-px bg-gradient-to-r from-cyan-400 to-transparent" />
                 <span>Hello, I'm</span>
@@ -198,7 +197,7 @@ const Hero: React.FC = () => {
               <h1 
                 ref={nameRef}
                 style={nameStyle}
-                className={`text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight ${nameClasses}`}
+                className={`text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight ${nameClasses}`}
               >
                 <span className="block">{personalInfo.name.split(' ')[0]}</span>
                 <span className="block gradient-text">{personalInfo.name.split(' ').slice(1).join(' ')}</span>
@@ -220,14 +219,14 @@ const Hero: React.FC = () => {
             <div 
               ref={taglineRef}
               style={taglineStyle}
-              className={`space-y-6 ${taglineClasses}`}
+              className={`space-y-4 lg:space-y-6 ${taglineClasses}`}
             >
-              <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl">
+              <p className="text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 {personalInfo.tagline}
               </p>
               
               {/* Key Stats */}
-              <div className="flex flex-wrap gap-6 pt-4">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-4 lg:gap-6 pt-2 lg:pt-4">
                 <div className="flex items-center gap-2 text-cyan-400">
                   <div className="w-8 h-8 rounded-full bg-cyan-400/20 flex items-center justify-center">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -261,11 +260,12 @@ const Hero: React.FC = () => {
             </div>
             
             {/* Social Links */}
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex items-center justify-center lg:justify-start gap-4 pt-2">
               <span className="text-slate-400 text-sm font-medium">Connect:</span>
               <div className="flex gap-3">
                 {socialLinks.map((social, index) => (
                   <SocialIcon 
+                    key={social.href}
                     href={social.href}
                     label={social.label}
                     index={index}
@@ -280,7 +280,7 @@ const Hero: React.FC = () => {
             <div 
               ref={buttonRef}
               style={buttonStyle}
-              className={`flex flex-col sm:flex-row gap-4 pt-4 ${buttonClasses}`}
+              className={`flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4 ${buttonClasses}`}
             >
               <a
                 href={downloadLink}
@@ -328,7 +328,7 @@ const Hero: React.FC = () => {
           </div>
           
           {/* Enhanced Image Section */}
-          <div className="flex justify-center lg:justify-end relative">
+          <div className="flex justify-center lg:justify-end relative mt-8 lg:mt-0">
             <div 
               ref={imageRef}
               style={imageStyle}
